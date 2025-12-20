@@ -1,14 +1,17 @@
 
 const express= require("express");
 const mongoose= require("mongoose");
+
 //const { use } = require("react");
 const User= require("./models/user");
+const userRoutes = require("./routes/userRoutes");
 
 const PORT=3000;
 //const express= require("express");
 
 const app = express();
 app.use(express.json());
+app.use("/", userRoutes);
 app.get('/example', 
   (req, res, next) => {
     res.send('First handler executed');
@@ -62,4 +65,5 @@ app.listen(3000,()=>
 
 
 );
+//module.exports= app;
 
