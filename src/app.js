@@ -1,6 +1,8 @@
 
 const express= require("express");
 const mongoose= require("mongoose");
+const cookieParser = require("cookie-parser");
+const authRouter = require("./routes/auth");
 
 //const { use } = require("react");
 const User= require("./models/user");
@@ -11,7 +13,15 @@ const PORT=3000;
 
 const app = express();
 app.use(express.json());
-app.use("/", userRoutes);
+app.use(cookieParser());
+
+//app.use("/", userRoutes);
+app. use("/", authRouter);
+
+// ⭐ Simple home route
+app.get("/", (req, res) => {
+    res.send("Welcome to DevTinder Backend!");
+});
 app.get('/example', 
   (req, res, next) => {
     res.send('First handler executed');
@@ -28,9 +38,7 @@ app.get('/skip', (req, res) => {
 });
 // MongoDB connection string
 const databaseUrl =
-  //'mongodb+srv://Prafull_pand79_mongo:Learning@1991@nodejslearning.f1fythq.mongodb.net/?appName=NodeJSLearning';
-  //'mongodb+srv://Prafull_pand79_mongo:Learning@1991=@nodejslearning.f1fythq.mongodb.net/?appName=NodeJSLearning'
-  "mongodb+srv://Prafull_pand79_mongo:Learning%401991@nodejslearning.f1fythq.mongodb.net/?appName=NodeJSLearning"
+  "mongodb+srv://Prafull_pand79_mongo:8Learning8%401993@nodejslearning.f1fythq.mongodb.net/?appName=NodeJSLearning";
  
   mongoose.connect(databaseUrl)
   .then(() => {
