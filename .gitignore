@@ -128,3 +128,31 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# OS
+.DS_Store
+
+# Node
+node_modules/
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Env
+.env
+
+# Editors
+.vscode/
+.idea/
+
+# Mac / Linux junk
+.lesshst
+.viminfo
+
+# Azure / NuGet / .NET junk
+.azure/
+.nuget/
+.aspnetcore-*
+
+# User directories (CRITICAL)
+Users/
